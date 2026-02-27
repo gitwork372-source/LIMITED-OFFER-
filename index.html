@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oreo Reward Gateway</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --oreo-blue:#0057b8;
+    --milk:#ffffff;
+    --dark:#001021;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Inter',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#003b8e,#007bff);
+}
+
+.oreo-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    opacity:0.15;
+    z-index:1;
+}
+
+.milk-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at center, rgba(255,255,255,0.1), transparent 70%);
+    z-index:2;
+}
+
+.top-banner{
+    position:absolute;
+    top:30px;
+    text-align:center;
+    z-index:5;
+    width:100%;
+}
+
+.top-banner h1{
+    font-size:26px;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:4px;
+    text-shadow:0 0 15px rgba(0, 195, 255, 0.8);
+}
+
+.glass-box{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:360px;
+    padding:35px 25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(25px);
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    display:none;
+    animation:fadeIn 0.5s ease-out forwards;
+}
+
+.active{display:block;}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2{ color:#fff; margin-bottom:20px; letter-spacing:2px; font-size:1.2rem; }
+.main-title{ color:#fff; font-size:1.8rem; font-weight:900; margin-bottom:10px; }
+.sub-title{ color:rgba(255,255,255,0.8); margin-bottom:20px; font-size: 0.9rem;}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.2);
+    background:rgba(0,0,0,0.4);
+    color:#fff;
+    outline:none;
+    text-align:center;
+}
+
+.btn-main{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:none;
+    background:#fff;
+    color:#0057b8;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    text-transform:uppercase;
+}
+
+.btn-main:hover{ background:#00c3ff; color:#fff; }
+
+.referral-link{
+    display:inline-block;
+    margin-top:15px;
+    font-size:12px;
+    color:rgba(255,255,255,0.7);
+    cursor:pointer;
+    text-decoration: underline;
+}
+
+.terms-container {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    text-align: left;
+}
+
+.terms-container h4 { color: #fff; font-size: 10px; text-transform: uppercase; margin-bottom: 8px; opacity: 0.9; }
+.terms-container p { color: rgba(255,255,255,0.7); font-size: 10px; line-height: 1.5; margin-bottom: 5px; }
+
+#success-popup{
+    display:none;
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#2ecc71;
+    color:#fff;
+    padding:15px 25px;
+    border-radius:10px;
+    z-index:100;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="oreo-bg"></div>
+<div class="milk-overlay"></div>
+
+<div class="top-banner">
+    <h1>DIP • TWIST • WIN</h1>
+</div>
+
+<div id="success-popup">Request Submitted Successfully!</div>
+
+<div class="glass-box active" id="view1">
+    <h2>CREATE ACCOUNT</h2>
+    <input type="text" id="reg-user" placeholder="USERNAME">
+    <input type="password" id="reg-pass" placeholder="PASSWORD">
+    <button class="btn-main" onclick="toPromo()">CONTINUE</button>
+    <a class="referral-link" onclick="showView('view-access')">REFERRAL PROGRAM</a>
+</div>
+
+<div class="glass-box" id="view-access">
+    <h2>ACCESS CODE</h2>
+    <input type="text" id="access-input" placeholder="ENTER 4-DIGIT CODE">
+    <button class="btn-main" onclick="checkAccess()">VERIFY CODE</button>
+    <a class="referral-link" onclick="showView('view1')">BACK TO REGISTER</a>
+</div>
+
+<div class="glass-box" id="view2">
+    <h2>PROMO CODE</h2>
+    <input type="text" id="promo-input" placeholder="ENTER PROMO CODE">
+    <button class="btn-main" onclick="checkPromo()">VALIDATE</button>
+</div>
+
+<div class="glass-box" id="view3">
+    <h1 class="main-title">WIN REWARD</h1>
+    <p class="sub-title">Complete ₹10 Payment to Unlock</p>
+    
+    <form>
+        <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_SL1SJhzxoe8Epx" async> </script> 
+    </form>
+
+    <div class="terms-container">
+        <h4>Important Rules</h4>
+        <p>• Reward amount: <b>₹10 - ₹50</b> (Granted)</p>
+        <p>• Processing time: <b>5-6 working days</b></p>
+        <p>• Entry fee of ₹10 is non-refundable.</p>
+    </div>
+</div>
+
+<div class="glass-box" id="view4">
+    <h1 class="main-title">CONGRATS!</h1>
+    <p class="sub-title">You Won: <b>₹<span id="reward-amt">0</span></b></p>
+    <input type="text" id="upi-id" placeholder="Enter UPI ID (e.g. name@apl)">
+    <button class="btn-main" onclick="finalClaim()">CLAIM NOW</button>
+</div>
+
+<script>
+function checkPaymentStatus() {
+    if(window.location.hash === "#reward") {
+        const randomReward = Math.floor(Math.random() * (50 - 10 + 1)) + 10;
+        document.getElementById('reward-amt').innerText = randomReward;
+        showView('view4');
+    }
+}
+
+window.onload = checkPaymentStatus;
+
+function showView(viewId){
+    document.querySelectorAll('.glass-box').forEach(box=>box.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+}
+
+function toPromo(){
+    const user = document.getElementById('reg-user').value.trim();
+    if(user.length < 3){ alert("Enter a valid username"); return; }
+    showView('view2');
+}
+
+function checkAccess(){
+    const code = document.getElementById('access-input').value;
+    if(code === "9446"){
+        showView('view2');
+    } else {
+        alert("Invalid Access Code");
+    }
+}
+
+function checkPromo(){
+    // പ്രൊമോ കോഡ് ഇൻപുട്ട് എടുക്കുന്നു (വാല്യൂ മാത്രം)
+    const promo = document.getElementById('promo-input').value.toUpperCase();
+    
+    // 1. "LIMITED OFFER " (അവസാനം ഒരു സ്പേസ് ഉള്ളത്)
+    // 2. "LIMITED OFFER" (സ്പേസ് ഇല്ലാത്തത്)
+    if(promo === "LIMITED OFFER " || promo === "LIMITED OFFER"){
+        showView('view3');
+    } else {
+        alert("Invalid Promo Code");
+    }
+}
+
+function finalClaim(){
+    const upi = document.getElementById('upi-id').value.trim();
+    if(upi === ""){ alert("Enter UPI ID to receive reward"); return; }
+    
+    document.getElementById('success-popup').style.display = 'block';
+    
+    setTimeout(() => {
+        window.location.hash = ""; 
+        location.href = location.pathname; 
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
